@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理财子 跨境 · QDII · 多策略 投资经理优先级地图</title>
+<style>
+  :root{
+    --red:#C8102E; --red-d:#9E0B23; --red-l:#FDECEF;
+    --ink:#1A1A1A; --sub:#5A5A5A; --line:#E8E8E8; --bg:#FFFFFF; --soft:#FAF7F7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:34px 22px 80px}
+  header{border-bottom:3px solid var(--red);padding-bottom:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .kicker{font-size:12px;letter-spacing:2px;color:var(--red);font-weight:700;margin-bottom:6px}
+  h1{font-size:25px;line-height:1.35;font-weight:800;letter-spacing:.3px}
+  h1 span{color:var(--red)}
+  .meta{font-size:12px;color:var(--sub);text-align:right;line-height:1.8;white-space:nowrap}
+  .hint{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .nav a{font-size:12.5px;color:#333;background:var(--soft);border:1px solid var(--line);padding:5px 12px;border-radius:14px;text-decoration:none;transition:.15s}
+  .nav a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+  .co{margin-bottom:30px}
+  .co-head{display:flex;align-items:baseline;gap:10px;border-left:4px solid var(--red);padding-left:10px;margin-bottom:10px;flex-wrap:wrap}
+  .co-head h2{font-size:16.5px;font-weight:800}
+  .co-tag{font-size:12px;color:var(--sub)}
+  .tablewrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+  thead th{background:var(--red);color:#fff;font-weight:700;padding:10px 11px;text-align:left;white-space:nowrap;font-size:12.5px}
+  tbody td{padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:var(--soft)}
+  tbody td:nth-child(4),tbody td:nth-child(5),tbody td:nth-child(6){white-space:nowrap}
+  .rank{font-size:18px;font-weight:800;color:var(--red);line-height:1}
+  .name{font-weight:800;font-size:14.5px}
+  .role{color:var(--sub);font-size:12px;margin-top:2px}
+  .stars{color:var(--red);letter-spacing:1px;font-size:12.5px;white-space:nowrap}
+  .stars .off{color:#D9D9D9}
+  .prob{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+  .p-high{background:#E7F4EA;color:#1E7B34}
+  .p-mid{background:#FFF3E0;color:#A35A00}
+  .p-low{background:#F1F1F1;color:#777}
+  .prod{font-size:12.3px;line-height:1.65;color:#333}
+  .prod b{color:var(--red-d)}
+  .btn{display:inline-block;font-family:inherit;font-size:12px;font-weight:700;color:var(--red);background:#fff;border:1.5px solid var(--red);padding:5px 12px;border-radius:15px;white-space:nowrap;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--red);color:#fff}
+  .none{display:inline-block;font-size:12px;color:#999;background:#F4F4F4;border:1px dashed #DDD;padding:5px 11px;border-radius:15px;white-space:nowrap}
+
+  /* 弹层 */
+  .mask{position:fixed;inset:0;background:rgba(20,20,20,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .mask.on{display:flex}
+  .modal{background:#fff;width:min(560px,100%);max-height:82vh;overflow:auto;border-radius:8px;border-top:4px solid var(--red);box-shadow:0 18px 50px rgba(0,0,0,.28);padding:22px 24px 20px;position:relative}
+  .m-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:24px;line-height:1;color:#999;cursor:pointer;padding:2px 6px}
+  .m-close:hover{color:var(--red)}
+  .m-tag{font-size:11px;letter-spacing:2px;color:var(--red);font-weight:700}
+  .m-name{font-size:21px;font-weight:800;margin:4px 0 2px}
+  .m-co{font-size:12px;color:var(--red-d);font-weight:700}
+  .m-role{font-size:13px;color:var(--sub);margin-top:2px}
+  .m-stars{color:var(--red);letter-spacing:1px;font-size:13px;margin-top:4px}
+  .m-stars .off{color:#D9D9D9}
+  .m-sep{height:1px;background:var(--line);margin:14px 0 12px}
+  .m-label{font-size:12.5px;font-weight:700;color:var(--red-d);margin-bottom:10px}
+  .m-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .m-list li{font-size:13.5px;background:var(--soft);border-left:3px solid var(--red);border-radius:4px;padding:9px 12px;color:#222}
+  .m-empty{font-size:13.5px;color:#888;background:#F6F6F6;border-radius:4px;padding:18px 14px;text-align:center}
+  .m-foot{margin-top:14px;font-size:11.5px;color:#999}
+  @media(max-width:760px){.meta{text-align:left}.wrap{padding:24px 14px 40px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="kicker">WEALTH MANAGEMENT · CROSS-BORDER / QDII / MULTI-STRATEGY</div>
+      <h1>理财子 <span>跨境 · QDII · 多策略</span> 投资经理优先级地图</h1>
+    </div>
+    <div class="meta">
+      口径：现任概率 ↑ · 任期 ↑ · 产品/条线权重 ↑<br>
+      数据截至 2026-12-25 · 每家至少 5 位具名投资经理
+    </div>
+  </header>
+
+  <div class="hint">每家机构至少列出 5 位具名投资经理，按同一套口径排序；点击「查看产品」在本页弹窗查看代表性产品名称，公开渠道未检索到的标注「未搜索到」。</div>
+
+  <div class="nav" id="nav"></div>
+  <div id="app"></div>
+</div>
+
+<div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal">
+    <button class="m-close" id="mClose" type="button" aria-label="关闭">×</button>
+    <div class="m-tag">REPRESENTATIVE PRODUCTS</div>
+    <div class="m-co" id="mCo"></div>
+    <div class="m-name" id="mName">—</div>
+    <div class="m-role" id="mRole">—</div>
+    <div class="m-stars" id="mStars"></div>
+    <div class="m-sep"></div>
+    <div class="m-label">代表性产品</div>
+    <div id="mBody"></div>
+    <div class="m-foot">仅列产品名称；点击右上角 × 或空白处关闭。</div>
+  </div>
+</div>
+
+<script>
+var DATA = [
+  {
+    "id": "cmb",
+    "co": "招银理财",
+    "tag": "全资 · 深圳 · 跨境投资部 10 人",
+    "people": [
+      {
+        "n": "郭枫",
+        "r": "跨境投资部总经理 · 管理规模超 900 亿",
+        "t": "—",
+        "p": "高",
+        "s": 5,
+        "pr": [
+          "和鑫系列",
+          "和泰系列",
+          "全球鑫选14月持有期1号",
+          "和瑞尊享370天持有期1号",
+          "招睿增利QD封闭1号",
+          "招睿增利QD封闭2号",
+          "招睿增利（和盈）QDII封闭5号"
+        ]
+      },
+      {
+        "n": "范华",
+        "r": "首席权益投资官 · 负责权益与多资产投资",
+        "t": "—",
+        "p": "中",
+        "s": 4,
+        "pr": [
+          "招卓沪港深精选周开一号（权益类）"
+        ]
+      },
+      {
+        "n": "丁立",
+        "r": "跨境投资部投资经理",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "师文友",
+        "r": "跨境投资部投资经理",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "王路遥",
+        "r": "多资产部投资经理（2022 年加入）",
+        "t": "2022",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "卫卿元",
+        "r": "委外投资部副总经理 · FOF/MOM 投资经理（多策略配置）",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "招智混合策略FOF1号",
+          "混合策略FOF日开一号",
+          "招越量化对冲FOF一号"
+        ]
+      },
+      {
+        "n": "裴婉嬡",
+        "r": "FOF/MOM 投资经理 · 大类资产配置与多元策略",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": [
+          "招智泓瑞多资产FOF平衡日开三号"
+        ]
+      },
+      {
+        "n": "张川",
+        "r": "委外投资部 FOF/MOM 投资经理（2022 年加入）",
+        "t": "2022",
+        "p": "高",
+        "s": 3,
+        "pr": [
+          "招智泓瑞多资产FOF平衡日开三号"
+        ]
+      },
+      {
+        "n": "林玉红",
+        "r": "FOF/MOM 投资经理（平安资管背景）",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": [
+          "招智泓瑞多资产FOF日开一号"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pingan",
+    "co": "平安理财",
+    "tag": "全资 · 深圳",
+    "people": [
+      {
+        "n": "唐沪军",
+        "r": "混合投资部总经理 · 另类/跨境资产配置",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "王阳",
+        "r": "专户投资部执行总经理 · 固收类专户（2020 年加入）",
+        "t": "2020",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "陈家林",
+        "r": "固定收益投资部资深执行副总经理（2020 年加入）",
+        "t": "2020",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "纪锡靓",
+        "r": "基金投资部投资经理 · 权益与基金配置",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "曾杰凯",
+        "r": "固定收益投资部投资经理（2009 年加入平安银行）",
+        "t": "2009",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "李驹源",
+        "r": "固定收益投资部投资经理（2017 年加入）",
+        "t": "2017",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "spdb",
+    "co": "浦银理财",
+    "tag": "全资 · 上海 · 八大多元策略",
+    "people": [
+      {
+        "n": "刘驰",
+        "r": "权益投资部副总经理（主持工作）· 含权与多元策略",
+        "t": "2017",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "毛炳华",
+        "r": "多资产投资部 · 固收+ 与多资产策略",
+        "t": "—",
+        "p": "中",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "杨琼琳",
+        "r": "投资研究部副总经理 · 大类资产配置研究",
+        "t": "—",
+        "p": "中",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "张牧华",
+        "r": "多资产配置部投资经理（2021 年加入，布朗大学硕士）",
+        "t": "2021",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "李易",
+        "r": "固收投资部投资经理（2017 年加入浦发资管）",
+        "t": "2017",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "schroders",
+    "co": "施罗德交银理财",
+    "tag": "合资（外方控股）· 上海 · 多币种+多资产",
+    "people": [
+      {
+        "n": "宋飞",
+        "r": "总裁助理 · 执掌投资业务（原信银理财多资产条线总经理）",
+        "t": "—",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "金天胤",
+        "r": "投资部负责人 · 固收+ 与多资产",
+        "t": "—",
+        "p": "高",
+        "s": 5,
+        "pr": [
+          "得源多资产稳健1年封闭式2201",
+          "得源多资产稳健180天持有"
+        ]
+      },
+      {
+        "n": "郝琳",
+        "r": "投资部多元资产投资经理 · 衍生品与量化策略",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "得源多资产稳健1年封闭式2201",
+          "得源全球多资产稳健1年持有期私银尊享2401"
+        ]
+      },
+      {
+        "n": "席修媛",
+        "r": "投资部固定收益投资经理助理（2021 年加入）",
+        "t": "2021",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      },
+      {
+        "n": "付海宁",
+        "r": "（原）权益投资负责人（2021-09 至 2025-08，已离任）",
+        "t": "2021-09",
+        "p": "低",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "bocomm",
+    "co": "交银理财",
+    "tag": "全资 · 上海 · 官网投资人员公示 2026-11-20",
+    "people": [
+      {
+        "n": "薛英龙",
+        "r": "多资产投资部 / 养老理财投资部 高级投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "经纬",
+        "r": "多资产投资部 / 养老理财投资部 高级投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "陈默鑫",
+        "r": "多资产投资部投资经理（2020 年加入）",
+        "t": "2020",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "詹力",
+        "r": "多资产投资部 / 养老理财投资部 资深投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "孙陶",
+        "r": "多资产投资部 / 养老理财投资部 资深投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "季瑾琳",
+        "r": "多资产投资部 / 养老理财投资部 资深投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "张铠云",
+        "r": "多资产投资部 / 养老理财投资部 资深投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "陈星合",
+        "r": "权益投资部 资深投资经理",
+        "t": "2019-09-02",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "abc",
+    "co": "农银理财",
+    "tag": "全资 · 北京 · 混合策略投资部",
+    "people": [
+      {
+        "n": "曹桂山",
+        "r": "混合策略投资部总经理 · 统筹多资产多策略与跨境联动",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "任芃兴",
+        "r": "混合策略投资部资深经理（2016 年加入农行资管）",
+        "t": "2016",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "王闻达",
+        "r": "权益投资部高级投资经理（2018 年加入农行资管）",
+        "t": "2018",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "孟祥莺",
+        "r": "权益投资部投资经理 · 管理固收+与混合产品",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "刘湘成",
+        "r": "（原）混合策略投资部总经理（2022 年公开）",
+        "t": "—",
+        "p": "低",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "citic",
+    "co": "中信理财（信银理财）",
+    "tag": "全资 · 上海",
+    "people": [
+      {
+        "n": "封春升",
+        "r": "投资部门总经理（兼多策略及权益投资部总经理）",
+        "t": "2020-09-21",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "何思遥",
+        "r": "产品投资经理 · 多资产条线全球多资产团队执行总经理",
+        "t": "2020-09-21",
+        "p": "高",
+        "s": 5,
+        "pr": [
+          "双赢全球多资产",
+          "双赢全球多资产（私行）",
+          "信颐养老2030",
+          "多彩象大中华园稳健一年持有期1号",
+          "多彩象大中华园稳健一年定开1号",
+          "多彩象大中华园稳健一年定开2号",
+          "多彩象大中华园稳健一年定开3号",
+          "多彩象大中华园稳健一年定开6号",
+          "多彩象大中华园稳健十四个月锁闭式1号"
+        ]
+      },
+      {
+        "n": "夏睿",
+        "r": "产品投资经理 · 固收投资条线资深投资经理",
+        "t": "2020-09-21",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "陈寅",
+        "r": "产品投资经理 · 固收投资条线（负责固收+）",
+        "t": "2020-09-21",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "叶蔚藜",
+        "r": "（原）多资产条线总经理助理",
+        "t": "—",
+        "p": "低",
+        "s": 2,
+        "pr": [
+          "双赢稳健多资产1901",
+          "双赢稳健多资产1号",
+          "双赢稳健多资产定开1号",
+          "双赢稳健多资产定开2号",
+          "双赢稳健多资产定开4号",
+          "双赢稳健多资产定开5号",
+          "双赢稳健多资产定开6号",
+          "双赢稳健多资产定开7号",
+          "双赢稳健多资产定开8号",
+          "双赢稳健多资产定开9号",
+          "双赢稳健多资产定开10号",
+          "双赢稳健多资产定开11号"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qingyin",
+    "co": "青银理财",
+    "tag": "城商行全资 · 青岛 · 跨境投资与衍生品部",
+    "people": [
+      {
+        "n": "袁平",
+        "r": "跨境投资与衍生品部总经理",
+        "t": "—",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "姚庆",
+        "r": "总裁助理 · 分管跨境投资与衍生品部、另类投资部",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "牛力",
+        "r": "投资管理部总经理",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "朱乾坤",
+        "r": "固定收益部总经理 · 部门配置资产 700 亿+",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "吴昊川",
+        "r": "另类投资部总经理",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "王璨",
+        "r": "固定收益部投资经理 · 信用债",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "赵常伟",
+        "r": "另类投资部 · REITs 与另类资产研究",
+        "t": "—",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "ningbo",
+    "co": "宁银理财",
+    "tag": "城商行全资 · 宁波 · 官网投资人员公示（2023-08）",
+    "people": [
+      {
+        "n": "陈璐",
+        "r": "项目投资部 / 跨境投资部总监",
+        "t": "2019-12-25",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "孙宁龙",
+        "r": "多资产投资部总监",
+        "t": "2019-12-25",
+        "p": "高",
+        "s": 5,
+        "pr": null
+      },
+      {
+        "n": "曾杨",
+        "r": "多资产投资部 多资产投资经理",
+        "t": "2019-12-25",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "汤雨薇",
+        "r": "多资产投资部 多资产投资经理助理",
+        "t": "2021-09-22",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      },
+      {
+        "n": "王丹旸",
+        "r": "多资产投资部 多资产投资经理助理",
+        "t": "2020-07-06",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      },
+      {
+        "n": "李昕彦",
+        "r": "项目投资部 总监助理",
+        "t": "2019-12-25",
+        "p": "中",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "cib",
+    "co": "兴银理财",
+    "tag": "全资 · 福州 · 多资产投资部",
+    "people": [
+      {
+        "n": "孙静",
+        "r": "多资产投资部总经理",
+        "t": "—",
+        "p": "高",
+        "s": 5,
+        "pr": [
+          "丰利兴动多策略全球配置系列（钱潮封闭式25号/26号/27号）",
+          "丰利兴动多策略全球配置封闭式5号（私享款）"
+        ]
+      },
+      {
+        "n": "周仕盈",
+        "r": "多资产投资部投资经理 · 金融学博士 · 资产配置与 ESG",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "张雅婕",
+        "r": "多资产投资部投资经理（上海财大硕士、CPA，10 年+）",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "丰利兴动睿享稳健封闭式13号"
+        ]
+      },
+      {
+        "n": "严泓",
+        "r": "多资产投资经理 · 全球宏观对冲（2008 年从业）",
+        "t": "2025",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "丰利灵动优选一年持有期5号",
+          "丰利兴动睿享稳健封闭式13号"
+        ]
+      },
+      {
+        "n": "沈方威",
+        "r": "固定收益投资一部 / 海峡金融部 资深投资经理（2020 年加入）",
+        "t": "2020",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "董国明",
+        "r": "权益投资部副总经理",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": [
+          "兴睿优选进取混合"
+        ]
+      },
+      {
+        "n": "庄劲",
+        "r": "权益投资部总经理（2025 年接任）",
+        "t": "2025",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "suyin",
+    "co": "苏银理财",
+    "tag": "城商行全资 · 南京 · “鑫+”多资产多策略",
+    "people": [
+      {
+        "n": "承文嘉",
+        "r": "权益与衍生品投资部主管 · 大类资产配置、对冲策略",
+        "t": "—",
+        "p": "高",
+        "s": 5,
+        "pr": [
+          "恒源鑫裕（固收增强）最短持有360天",
+          "恒源固收增强最短持有360天"
+        ]
+      },
+      {
+        "n": "周葛亮",
+        "r": "固定收益投资部高级投资经理",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "恒源固收增强最短持有360天"
+        ]
+      },
+      {
+        "n": "王星",
+        "r": "副总裁（原固定收益投资部总经理，2026-11 获批）",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "左俊义",
+        "r": "宏观策略与大类资产配置（清华金融学硕士，10 年研究）",
+        "t": "—",
+        "p": "中",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "李大川",
+        "r": "权益及衍生品投资组合（北大工程硕士，8 年）",
+        "t": "—",
+        "p": "中",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "周张泉",
+        "r": "量化投资研究（东南大学计算机博士 · 机器学习）",
+        "t": "—",
+        "p": "中",
+        "s": 2,
+        "pr": null
+      },
+      {
+        "n": "张诚",
+        "r": "固定收益投资部投资经理（北大金融硕士）",
+        "t": "—",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "ccb",
+    "co": "建信理财",
+    "tag": "全资 · 深圳 · 多元资产投资部 / 全球资管投资部",
+    "people": [
+      {
+        "n": "李安",
+        "r": "多元资产投资部投资经理（2019-09 加入，固收与混合类）",
+        "t": "2019-09",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "胡宇辰",
+        "r": "大类资产配置部投资经理 · 粤港澳大湾区指数灵活配置",
+        "t": "2019",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "粤港澳大湾区指数灵活配置理财"
+        ]
+      },
+      {
+        "n": "金茜",
+        "r": "固定收益投资部投资经理（2019 年加入）",
+        "t": "2019",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "谢瀚辉",
+        "r": "固定收益部投资经理（2022 年深圳市五一劳动奖章）",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "吕士品",
+        "r": "委托管理专班高级投资经理（2019 年加入）",
+        "t": "2019",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "徐越",
+        "r": "固定收益部投资经理（2019-10 加入）",
+        "t": "2019-10",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "psbc",
+    "co": "中邮理财（邮储理财）",
+    "tag": "全资 · 北京 · 官网投资人员公示 2026-11-25",
+    "people": [
+      {
+        "n": "龚晨晨",
+        "r": "权益投资部负责人 · 港股 IPO / 定增 / 多策略",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "李相南",
+        "r": "权益投资部 · 港股 IPO 基石与锚定投资",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "郑子龙",
+        "r": "多资产投资部投资经理 · 固收+（2019 年加入邮储资管）",
+        "t": "2019",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "王维维",
+        "r": "组合策略部投资经理 · 固收+（2019 年加入邮储资管）",
+        "t": "2019",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "孙洪喜",
+        "r": "多资产投资部",
+        "t": "—",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      },
+      {
+        "n": "马晓轩",
+        "r": "固定收益部投资经理 · 长期限封闭产品（2017 年加入）",
+        "t": "2017",
+        "p": "高",
+        "s": 2,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "cmbc",
+    "co": "民生理财",
+    "tag": "全资 · 北京 · 官网投资人员公示",
+    "people": [
+      {
+        "n": "王旭",
+        "r": "副总裁 · 分管多资产/权益，“核心配置+卫星增强”双层策略",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "王永庆",
+        "r": "多资产及量化投资部",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "赵灿",
+        "r": "多资产及量化投资部",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "司维",
+        "r": "多资产及量化投资部",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "张月红",
+        "r": "FOF及权益投资部投资经理（人大经济学硕士）",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      },
+      {
+        "n": "李宇栋",
+        "r": "FOF及权益投资部",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": null
+      }
+    ]
+  },
+  {
+    "id": "amundi",
+    "co": "汇华理财",
+    "tag": "合资（外方控股）· 上海 · 跨境与多资产",
+    "people": [
+      {
+        "n": "王茜",
+        "r": "总经理 · 跨境与多资产为特色（2024-02 到任）",
+        "t": "2024-02",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "全球领航·时间朋友系列",
+          "全球领航·财富灯塔系列",
+          "全球领航·趋势指南系列"
+        ]
+      },
+      {
+        "n": "杨帆",
+        "r": "副总经理 · 首席投资官（2026-02 到任）",
+        "t": "2026-02",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "曾睿",
+        "r": "高级投资经理 · 资产配置总监（12 年投研，海外背景）",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": null
+      },
+      {
+        "n": "汪澳",
+        "r": "多资产投资组合高级经理（2020 年加入，原平安基金）",
+        "t": "2020",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "汇裕封闭式固定收益类"
+        ]
+      },
+      {
+        "n": "王国强",
+        "r": "投资经理 · 汇嘉系列（20 年+，原中信保诚固收总监）",
+        "t": "—",
+        "p": "高",
+        "s": 4,
+        "pr": [
+          "汇嘉封闭式固定收益类2020001期"
+        ]
+      },
+      {
+        "n": "董伟炜",
+        "r": "投资经理（原光大保德信，10 年投研）",
+        "t": "—",
+        "p": "高",
+        "s": 3,
+        "pr": [
+          "汇裕封闭式固定收益类"
+        ]
+      },
+      {
+        "n": "马少章",
+        "r": "资产配置总监（2022 年加入，原国投瑞银）",
+        "t": "2022",
+        "p": "中",
+        "s": 3,
+        "pr": null
+      }
+    ]
+  }
+];
+
+var app = document.getElementById('app');
+var nav = document.getElementById('nav');
+var mask = document.getElementById('mask');
+var mCo = document.getElementById('mCo');
+var mName = document.getElementById('mName');
+var mRole = document.getElementById('mRole');
+var mStars = document.getElementById('mStars');
+var mBody = document.getElementById('mBody');
+var mClose = document.getElementById('mClose');
+var seq = 0;
+
+function starsHtml(n){
+  var s = '';
+  for (var i = 0; i < 5; i++){ s += i < n ? '★' : '<span class="off">★</span>'; }
+  return s;
+}
+function probClass(p){ return p === '高' ? 'p-high' : (p === '中' ? 'p-mid' : 'p-low'); }
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+DATA.forEach(function(co){
+  var a = document.createElement('a');
+  a.href = '#' + co.id; a.textContent = co.co;
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('co-' + co.id).scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  nav.appendChild(a);
+
+  seq = 0;
+  var rows = co.people.map(function(p){
+    seq++;
+    var num = (seq < 10 ? '0' : '') + seq;
+    var cell;
+    if (p.pr && p.pr.length){
+      cell = '<button class="btn" type="button" data-co="' + co.id + '" data-i="' + (seq - 1) + '">查看产品</button>';
+    } else {
+      cell = '<span class="none">未搜索到</span>';
+    }
+    return '<tr>' +
+      '<td><div class="rank">' + num + '</div></td>' +
+      '<td><div class="name">' + esc(p.n) + '</div></td>' +
+      '<td class="role" style="margin:0">' + esc(p.r) + '</td>' +
+      '<td>' + esc(p.t) + '</td>' +
+      '<td><span class="prob ' + probClass(p.p) + '">' + esc(p.p) + '</span></td>' +
+      '<td>' + (p.s ? '<div class="stars">' + starsHtml(p.s) + '</div>' : '—') + '</td>' +
+      '<td>' + cell + '</td>' +
+      '</tr>';
+  }).join('');
+
+  var sec = document.createElement('div');
+  sec.className = 'co'; sec.id = 'co-' + co.id;
+  sec.innerHTML =
+    '<div class="co-head"><h2>' + esc(co.co) + '</h2><span class="co-tag">' + esc(co.tag) + '</span></div>' +
+    '<div class="tablewrap"><table><thead><tr>' +
+    '<th style="width:48px">序</th><th style="width:130px">投资经理</th><th>现任职务 · 条线</th>' +
+    '<th style="width:90px">任期起</th><th style="width:80px">现任概率</th><th style="width:88px">优先级</th>' +
+    '<th style="width:112px">代表产品</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  app.appendChild(sec);
+});
+
+function openProd(coId, idx){
+  var co = DATA.filter(function(c){ return c.id === coId; })[0];
+  if (!co) return;
+  var p = co.people[idx];
+  mCo.textContent = co.co;
+  mName.textContent = p.n;
+  mRole.textContent = p.r;
+  mStars.innerHTML = p.s ? starsHtml(p.s) : '';
+  if (p.pr && p.pr.length){
+    mBody.innerHTML = '<ul class="m-list">' + p.pr.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  } else {
+    mBody.innerHTML = '<div class="m-empty">未搜索到该投资经理的公开具名产品</div>';
+  }
+  mask.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeProd(){
+  mask.classList.remove('on');
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (t && t.getAttribute && t.getAttribute('data-co') !== null){
+    openProd(t.getAttribute('data-co'), parseInt(t.getAttribute('data-i'), 10));
+  }
+});
+mClose.addEventListener('click', closeProd);
+mask.addEventListener('click', function(e){ if (e.target === mask) closeProd(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeProd(); });
+</script>
+</body>
+</html>
