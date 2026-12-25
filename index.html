@@ -67,6 +67,17 @@
   .m-list li{font-size:13.5px;background:var(--soft);border-left:3px solid var(--red);border-radius:4px;padding:9px 12px;color:#222}
   .m-empty{font-size:13.5px;color:#888;background:#F6F6F6;border-radius:4px;padding:18px 14px;text-align:center}
   .m-foot{margin-top:14px;font-size:11.5px;color:#999}
+
+  /* 设计逻辑 */
+  .notes{margin-top:44px;border-top:2px solid var(--line);padding-top:20px}
+  .notes h3{font-size:14px;font-weight:800;color:var(--red-d);letter-spacing:.5px;margin-bottom:4px}
+  .notes .sub{font-size:11px;letter-spacing:2px;color:#AAA;margin-bottom:12px}
+  .notes ol{list-style:none;counter-reset:nt;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+  .notes li{counter-increment:nt;font-size:12.3px;line-height:1.7;color:#444;position:relative;padding-left:24px}
+  .notes li:before{content:counter(nt,decimal-leading-zero);position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:var(--red)}
+  .notes li b{color:#1A1A1A;font-weight:700}
+  .notes .foot{margin-top:14px;font-size:11px;color:#AAA}
+  @media(max-width:760px){.notes ol{grid-template-columns:1fr}}
   @media(max-width:760px){.meta{text-align:left}.wrap{padding:24px 14px 40px}h1{font-size:20px}}
 </style>
 </head>
@@ -88,7 +99,22 @@
 
   <div class="nav" id="nav"></div>
   <div id="app"></div>
+
+  <div class="notes">
+    <h3>设计逻辑</h3>
+    <div class="sub">DESIGN NOTES</div>
+    <ol>
+      <li><b>一司一表。</b>每家公司独立成表、顶部胶囊导航直达；机构内从 01 重新编号，避免 95 人的长表无法定位。</li>
+      <li><b>排序口径。</b>优先级 = 现任概率 × 任期 × 条线与产品权重；现任概率分高/中/低，星级 5 档对应当前可验证的程度。</li>
+      <li><b>证据分级。</b>官网投资人员公示、产品变更公告 &gt; 媒体专访 &gt; 部门名单；无具名披露的记「未搜索到」，不判断、不补名。</li>
+      <li><b>产品不跳外链。</b>「查看产品」在本页弹窗展示代表性产品名称，点遮罩、× 或 Esc 关闭，阅读不中断。</li>
+      <li><b>数据与视图分离。</b>全站由一个 DATA 数组驱动渲染，改数据即改全站，不需要动表格结构。</li>
+      <li><b>红白克制。</b>红＝强调与优先级，灰＝低置信度或未检索到；单页静态文件，可直接部署到任意静态托管。</li>
+    </ol>
+    <div class="foot">单页静态站点 · 数据截至 2026-12-25 · 仅作内部研究参考，不构成投资建议</div>
+  </div>
 </div>
+
 
 <div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal">
